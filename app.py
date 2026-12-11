@@ -14,9 +14,9 @@ from datetime import date, datetime, timedelta
 import requests
 from flask import Flask, redirect, render_template_string, request, session, url_for
 
-DEVKEY = os.environ["ELJUR_DEVKEY"]
-VENDOR = os.environ["ELJUR_VENDOR"]
-DOMAIN = os.environ.get("ELJUR_DOMAIN", "demo")
+DEVKEY = os.environ.get("ELJUR_DEVKEY", "").strip()
+VENDOR = os.environ.get("ELJUR_VENDOR", "").strip()
+DOMAIN = os.environ.get("ELJUR_DOMAIN", "demo").strip() or "demo"
 BASE = f"https://{DOMAIN}.eljur.ru/apiv3"
 
 app = Flask(__name__)
@@ -35,6 +35,8 @@ class EljurError(Exception):
 
 
 def call(method, **params):
+    if not DEVKEY or not VENDOR:
+        raise EljurError("Сайт запущен, но владелец ещё не добавил ELJUR_DEVKEY и ELJUR_VENDOR в настройки сервиса Render.")
     params.update(devkey=DEVKEY, vendor=VENDOR, out_format="json")
     if method != "auth" and "token" in session:
         params["auth_token"] = session["token"]

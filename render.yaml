@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: eljur-new-year
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: ELJUR_DEVKEY
+        sync: false
+      - key: ELJUR_VENDOR
+        sync: false
+      - key: ELJUR_DOMAIN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

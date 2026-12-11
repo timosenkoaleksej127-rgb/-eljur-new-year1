@@ -178,6 +178,11 @@ LOGIN_FORM = """<div class="card l"><h2 style="margin:0 0 6px">Вход в Эл�
 <button>Войти</button></form></div>"""
 
 
+@app.route("/health")
+def health():
+    return {"status": "ok"}, 200
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
